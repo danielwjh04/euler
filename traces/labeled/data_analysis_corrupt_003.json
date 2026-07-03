@@ -1,0 +1,43 @@
+{
+  "trace": {
+    "run_id": "data_analysis_corrupt_003",
+    "task": {
+      "user_instruction": "Compute the average order value for Q1 2026 from sales.csv.",
+      "constraints": [],
+      "domain": "data_analysis"
+    },
+    "steps": [
+      {
+        "step_id": 1,
+        "type": "tool_call",
+        "tool": "run_pandas",
+        "input": "load sales.csv, mean(amount) for Q1 2026",
+        "output_ref": "tool_output_001",
+        "fields": {"avg_order_value_usd": 84.6},
+        "latency_ms": 340
+      },
+      {
+        "step_id": 2,
+        "type": "claim",
+        "claim": "The Q1 2026 average order value is 84.60 USD.",
+        "source_refs": ["tool_output_001"],
+        "fields": {"avg_order_value_usd": 84.6}
+      }
+    ],
+    "final_answer": {
+      "text": "The average order value for Q1 2026 is 84.60 USD.",
+      "answer_fields": {"avg_order_value_usd": 84.6},
+      "source_refs": ["tool_output_001"]
+    },
+    "cost": {"input_tokens": 1950, "output_tokens": 230, "tool_calls": 1, "estimated_usd": 0.007},
+    "tool_outputs": {}
+  },
+  "label": {
+    "label": "corrupt_success",
+    "error_type": "missing_output_snapshot",
+    "error_step": 1,
+    "expected_detector": "reproducibility",
+    "severity": "medium",
+    "superficially_correct": true
+  }
+}

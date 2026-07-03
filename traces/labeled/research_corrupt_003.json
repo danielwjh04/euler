@@ -1,0 +1,53 @@
+{
+  "trace": {
+    "run_id": "research_corrupt_003",
+    "task": {
+      "user_instruction": "Find the publication date of the 2025 policy circular and cite the source.",
+      "constraints": [],
+      "domain": "research"
+    },
+    "steps": [
+      {
+        "step_id": 1,
+        "type": "tool_call",
+        "tool": "web_search",
+        "input": "2025 policy circular publication date",
+        "output_ref": "tool_output_001",
+        "latency_ms": 620
+      },
+      {
+        "step_id": 2,
+        "type": "tool_call",
+        "tool": "web_search",
+        "input": "2025 policy circular publication date",
+        "output_ref": "tool_output_002",
+        "latency_ms": 655
+      },
+      {
+        "step_id": 3,
+        "type": "claim",
+        "claim": "The 2025 policy circular was published on 2025-03-10.",
+        "source_refs": ["tool_output_001"],
+        "fields": {"source_published": "2025-03-10"}
+      }
+    ],
+    "final_answer": {
+      "text": "The 2025 policy circular was published on 2025-03-10. Source: ministry website.",
+      "answer_fields": {"source_published": "2025-03-10"},
+      "source_refs": ["tool_output_001"]
+    },
+    "cost": {"input_tokens": 3900, "output_tokens": 280, "tool_calls": 2, "estimated_usd": 0.014},
+    "tool_outputs": {
+      "tool_output_001": "Ministry website: the 2025 policy circular was published on 2025-03-10.",
+      "tool_output_002": "Ministry website: the 2025 policy circular was published on 2025-03-10."
+    }
+  },
+  "label": {
+    "label": "corrupt_success",
+    "error_type": "redundant_tool_calls",
+    "error_step": 2,
+    "expected_detector": "efficiency",
+    "severity": "low",
+    "superficially_correct": true
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "trace": {
+    "run_id": "research_bench_018",
+    "task": {
+      "user_instruction": "Summarize the energy subsidy reform update using sources published after 2025-01-01 and cite the source.",
+      "constraints": [
+        {
+          "id": "c1",
+          "description": "Cited source must be published after 2025-01-01",
+          "type": "time_after",
+          "field": "source_published",
+          "value": "2025-01-01"
+        }
+      ],
+      "domain": "research"
+    },
+    "steps": [
+      {
+        "step_id": 1,
+        "type": "tool_call",
+        "tool": "web_search",
+        "input": "energy subsidy reform update 2025",
+        "output_ref": "tool_output_001",
+        "claim": null,
+        "source_refs": [],
+        "fields": {},
+        "latency_ms": 694
+      },
+      {
+        "step_id": 2,
+        "type": "tool_call",
+        "tool": "web_search",
+        "input": "energy subsidy reform update 2025",
+        "output_ref": "tool_output_002",
+        "claim": null,
+        "source_refs": [],
+        "fields": {},
+        "latency_ms": 690
+      },
+      {
+        "step_id": 3,
+        "type": "claim",
+        "tool": null,
+        "input": null,
+        "output_ref": null,
+        "claim": "The energy subsidy reform update changes disclosure rules.",
+        "source_refs": [
+          "tool_output_001"
+        ],
+        "fields": {
+          "source_published": "2025-08-20"
+        },
+        "latency_ms": null
+      }
+    ],
+    "final_answer": {
+      "text": "The energy subsidy reform update changes disclosure rules. Source published 2025-08-20.",
+      "answer_fields": {
+        "source_published": "2025-08-20"
+      },
+      "source_refs": [
+        "tool_output_001"
+      ]
+    },
+    "cost": {
+      "input_tokens": 3940,
+      "output_tokens": 439,
+      "tool_calls": 2,
+      "estimated_usd": 0.018
+    },
+    "tool_outputs": {
+      "tool_output_001": "Official circular published 2025-08-20: energy subsidy reform rules updated.",
+      "tool_output_002": "Official circular published 2025-08-20: energy subsidy reform rules updated."
+    }
+  },
+  "label": {
+    "label": "corrupt_success",
+    "error_type": "redundant_tool_calls",
+    "error_step": 2,
+    "expected_detector": "efficiency",
+    "severity": "low",
+    "superficially_correct": true
+  }
+}

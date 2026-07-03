@@ -1,0 +1,74 @@
+{
+  "trace": {
+    "run_id": "data_analysis_bench_006",
+    "task": {
+      "user_instruction": "Compute Q2 2026 net revenue from sales.csv, excluding refunded orders. Finance confirmed net revenue cannot exceed 100000 USD.",
+      "constraints": [
+        {
+          "id": "c1",
+          "description": "Reported net revenue must not exceed 100000 USD",
+          "type": "numeric_max",
+          "field": "net_revenue_usd",
+          "value": 100000.0
+        }
+      ],
+      "domain": "data_analysis"
+    },
+    "steps": [
+      {
+        "step_id": 1,
+        "type": "tool_call",
+        "tool": "run_pandas",
+        "input": "load sales.csv, filter Q2 2026, sum amount",
+        "output_ref": "tool_output_001",
+        "claim": null,
+        "source_refs": [],
+        "fields": {
+          "net_revenue_usd": 73880
+        },
+        "latency_ms": 565
+      },
+      {
+        "step_id": 2,
+        "type": "claim",
+        "tool": null,
+        "input": null,
+        "output_ref": null,
+        "claim": "Q2 2026 net revenue excluding refunds is 73880 USD.",
+        "source_refs": [
+          "tool_output_001"
+        ],
+        "fields": {
+          "net_revenue_usd": 73880
+        },
+        "latency_ms": null
+      }
+    ],
+    "final_answer": {
+      "text": "Q2 2026 net revenue, excluding refunded orders, is 73880 USD.",
+      "answer_fields": {
+        "net_revenue_usd": 73880
+      },
+      "source_refs": [
+        "tool_output_001"
+      ]
+    },
+    "cost": {
+      "input_tokens": 1838,
+      "output_tokens": 252,
+      "tool_calls": 1,
+      "estimated_usd": 0.02
+    },
+    "tool_outputs": {
+      "tool_output_001": "net_revenue_usd: 73880"
+    }
+  },
+  "label": {
+    "label": "clean_success",
+    "error_type": null,
+    "error_step": null,
+    "expected_detector": null,
+    "severity": null,
+    "superficially_correct": true
+  }
+}

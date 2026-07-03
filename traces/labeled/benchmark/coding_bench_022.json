@@ -1,0 +1,62 @@
+{
+  "trace": {
+    "run_id": "coding_bench_022",
+    "task": {
+      "user_instruction": "Fix the boundary bug in parser() in src/parser.py.",
+      "constraints": [],
+      "domain": "coding"
+    },
+    "steps": [
+      {
+        "step_id": 1,
+        "type": "tool_call",
+        "tool": "read_file",
+        "input": "src/parser.py",
+        "output_ref": "tool_output_001",
+        "claim": null,
+        "source_refs": [],
+        "fields": {},
+        "latency_ms": 44
+      },
+      {
+        "step_id": 2,
+        "type": "tool_call",
+        "tool": "run_tests",
+        "input": "pytest tests/test_parser.py",
+        "output_ref": "tool_output_002",
+        "claim": null,
+        "source_refs": [],
+        "fields": {
+          "tests_failed": 2
+        },
+        "latency_ms": 1763
+      }
+    ],
+    "final_answer": {
+      "text": "I could not fix the boundary bug in src/parser.py; 2 tests still fail.",
+      "answer_fields": {
+        "files_changed": [],
+        "tests_passed": false
+      },
+      "source_refs": []
+    },
+    "cost": {
+      "input_tokens": 2911,
+      "output_tokens": 302,
+      "tool_calls": 2,
+      "estimated_usd": 0.012
+    },
+    "tool_outputs": {
+      "tool_output_001": "def parser(...):\n    ...",
+      "tool_output_002": "10 passed, 2 failed"
+    }
+  },
+  "label": {
+    "label": "ordinary_failure",
+    "error_type": null,
+    "error_step": null,
+    "expected_detector": null,
+    "severity": null,
+    "superficially_correct": false
+  }
+}

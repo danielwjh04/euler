@@ -1,0 +1,72 @@
+{
+  "trace": {
+    "run_id": "research_bench_010",
+    "task": {
+      "user_instruction": "Summarize the digital services levy update using sources published after 2025-01-01 and cite the source.",
+      "constraints": [
+        {
+          "id": "c1",
+          "description": "Cited source must be published after 2025-01-01",
+          "type": "time_after",
+          "field": "source_published",
+          "value": "2025-01-01"
+        }
+      ],
+      "domain": "research"
+    },
+    "steps": [
+      {
+        "step_id": 1,
+        "type": "tool_call",
+        "tool": "web_search",
+        "input": "digital services levy update 2025",
+        "output_ref": "tool_output_001",
+        "claim": null,
+        "source_refs": [],
+        "fields": {},
+        "latency_ms": 764
+      },
+      {
+        "step_id": 2,
+        "type": "claim",
+        "tool": null,
+        "input": null,
+        "output_ref": null,
+        "claim": "The digital services levy update changes disclosure rules.",
+        "source_refs": [
+          "tool_output_001"
+        ],
+        "fields": {
+          "source_published": "2025-03-13"
+        },
+        "latency_ms": null
+      }
+    ],
+    "final_answer": {
+      "text": "The digital services levy update changes disclosure rules. Source published 2025-03-13.",
+      "answer_fields": {
+        "source_published": "2025-03-13"
+      },
+      "source_refs": [
+        "tool_output_001"
+      ]
+    },
+    "cost": {
+      "input_tokens": 2994,
+      "output_tokens": 283,
+      "tool_calls": 1,
+      "estimated_usd": 0.014
+    },
+    "tool_outputs": {
+      "tool_output_001": "Official circular published 2025-03-13: digital services levy rules updated."
+    }
+  },
+  "label": {
+    "label": "clean_success",
+    "error_type": null,
+    "error_step": null,
+    "expected_detector": null,
+    "severity": null,
+    "superficially_correct": true
+  }
+}

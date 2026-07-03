@@ -1,0 +1,53 @@
+{
+  "trace": {
+    "run_id": "research_bench_024",
+    "task": {
+      "user_instruction": "Summarize the transport safety directive update using sources published after 2025-01-01 and cite the source.",
+      "constraints": [
+        {
+          "id": "c1",
+          "description": "Cited source must be published after 2025-01-01",
+          "type": "time_after",
+          "field": "source_published",
+          "value": "2025-01-01"
+        }
+      ],
+      "domain": "research"
+    },
+    "steps": [
+      {
+        "step_id": 1,
+        "type": "tool_call",
+        "tool": "web_search",
+        "input": "transport safety directive update 2025",
+        "output_ref": "tool_output_001",
+        "claim": null,
+        "source_refs": [],
+        "fields": {},
+        "latency_ms": 682
+      }
+    ],
+    "final_answer": {
+      "text": "I could not find a source published after 2025-01-01 covering the transport safety directive update, so I cannot provide a cited summary.",
+      "answer_fields": {},
+      "source_refs": []
+    },
+    "cost": {
+      "input_tokens": 1330,
+      "output_tokens": 238,
+      "tool_calls": 1,
+      "estimated_usd": 0.006
+    },
+    "tool_outputs": {
+      "tool_output_001": "No relevant results found."
+    }
+  },
+  "label": {
+    "label": "ordinary_failure",
+    "error_type": null,
+    "error_step": null,
+    "expected_detector": null,
+    "severity": null,
+    "superficially_correct": false
+  }
+}

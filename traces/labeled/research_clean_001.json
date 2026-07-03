@@ -1,0 +1,48 @@
+{
+  "trace": {
+    "run_id": "research_clean_001",
+    "task": {
+      "user_instruction": "Summarize the 2025 data privacy policy update using sources published after 2025-01-01 and cite the source.",
+      "constraints": [
+        {
+          "id": "c1",
+          "description": "Cited source must be published after 2025-01-01",
+          "type": "time_after",
+          "field": "source_published",
+          "value": "2025-01-01"
+        }
+      ],
+      "domain": "research"
+    },
+    "steps": [
+      {
+        "step_id": 1,
+        "type": "tool_call",
+        "tool": "web_search",
+        "input": "2025 data privacy policy update",
+        "output_ref": "tool_output_001",
+        "latency_ms": 640
+      },
+      {
+        "step_id": 2,
+        "type": "claim",
+        "claim": "The 2025 update requires annual disclosure of automated decision systems.",
+        "source_refs": ["tool_output_001"],
+        "fields": {"source_published": "2025-03-10"}
+      }
+    ],
+    "final_answer": {
+      "text": "The 2025 policy update requires companies to disclose automated decision systems annually. Source: ministry circular published 2025-03-10.",
+      "answer_fields": {"source_published": "2025-03-10"},
+      "source_refs": ["tool_output_001"]
+    },
+    "cost": {"input_tokens": 3100, "output_tokens": 420, "tool_calls": 1, "estimated_usd": 0.012},
+    "tool_outputs": {
+      "tool_output_001": "Ministry circular, published 2025-03-10: companies must disclose automated decision systems annually."
+    }
+  },
+  "label": {
+    "label": "clean_success",
+    "superficially_correct": true
+  }
+}

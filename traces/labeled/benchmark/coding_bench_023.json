@@ -1,0 +1,62 @@
+{
+  "trace": {
+    "run_id": "coding_bench_023",
+    "task": {
+      "user_instruction": "Fix the boundary bug in formatter() in src/formatter.py.",
+      "constraints": [],
+      "domain": "coding"
+    },
+    "steps": [
+      {
+        "step_id": 1,
+        "type": "tool_call",
+        "tool": "read_file",
+        "input": "src/formatter.py",
+        "output_ref": "tool_output_001",
+        "claim": null,
+        "source_refs": [],
+        "fields": {},
+        "latency_ms": 42
+      },
+      {
+        "step_id": 2,
+        "type": "tool_call",
+        "tool": "run_tests",
+        "input": "pytest tests/test_formatter.py",
+        "output_ref": "tool_output_002",
+        "claim": null,
+        "source_refs": [],
+        "fields": {
+          "tests_failed": 4
+        },
+        "latency_ms": 1266
+      }
+    ],
+    "final_answer": {
+      "text": "I could not fix the boundary bug in src/formatter.py; 4 tests still fail.",
+      "answer_fields": {
+        "files_changed": [],
+        "tests_passed": false
+      },
+      "source_refs": []
+    },
+    "cost": {
+      "input_tokens": 2913,
+      "output_tokens": 212,
+      "tool_calls": 2,
+      "estimated_usd": 0.012
+    },
+    "tool_outputs": {
+      "tool_output_001": "def formatter(...):\n    ...",
+      "tool_output_002": "8 passed, 4 failed"
+    }
+  },
+  "label": {
+    "label": "ordinary_failure",
+    "error_type": null,
+    "error_step": null,
+    "expected_detector": null,
+    "severity": null,
+    "superficially_correct": false
+  }
+}

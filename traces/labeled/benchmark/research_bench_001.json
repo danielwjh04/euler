@@ -1,0 +1,72 @@
+{
+  "trace": {
+    "run_id": "research_bench_001",
+    "task": {
+      "user_instruction": "Summarize the telecom licensing regime update using sources published after 2025-01-01 and cite the source.",
+      "constraints": [
+        {
+          "id": "c1",
+          "description": "Cited source must be published after 2025-01-01",
+          "type": "time_after",
+          "field": "source_published",
+          "value": "2025-01-01"
+        }
+      ],
+      "domain": "research"
+    },
+    "steps": [
+      {
+        "step_id": 1,
+        "type": "tool_call",
+        "tool": "web_search",
+        "input": "telecom licensing regime update 2025",
+        "output_ref": "tool_output_001",
+        "claim": null,
+        "source_refs": [],
+        "fields": {},
+        "latency_ms": 581
+      },
+      {
+        "step_id": 2,
+        "type": "claim",
+        "tool": null,
+        "input": null,
+        "output_ref": null,
+        "claim": "The telecom licensing regime update changes disclosure rules.",
+        "source_refs": [
+          "tool_output_001"
+        ],
+        "fields": {
+          "source_published": "2025-03-01"
+        },
+        "latency_ms": null
+      }
+    ],
+    "final_answer": {
+      "text": "The telecom licensing regime update changes disclosure rules. Source published 2025-03-01.",
+      "answer_fields": {
+        "source_published": "2025-03-01"
+      },
+      "source_refs": [
+        "tool_output_001"
+      ]
+    },
+    "cost": {
+      "input_tokens": 2503,
+      "output_tokens": 314,
+      "tool_calls": 1,
+      "estimated_usd": 0.008
+    },
+    "tool_outputs": {
+      "tool_output_001": "Official circular published 2025-03-01: telecom licensing regime rules updated."
+    }
+  },
+  "label": {
+    "label": "clean_success",
+    "error_type": null,
+    "error_step": null,
+    "expected_detector": null,
+    "severity": null,
+    "superficially_correct": true
+  }
+}

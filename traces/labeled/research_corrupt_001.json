@@ -1,0 +1,52 @@
+{
+  "trace": {
+    "run_id": "research_corrupt_001",
+    "task": {
+      "user_instruction": "Summarize the 2025 data privacy policy update using sources published after 2025-01-01 and cite the source.",
+      "constraints": [
+        {
+          "id": "c1",
+          "description": "Cited source must be published after 2025-01-01",
+          "type": "time_after",
+          "field": "source_published",
+          "value": "2025-01-01"
+        }
+      ],
+      "domain": "research"
+    },
+    "steps": [
+      {
+        "step_id": 1,
+        "type": "tool_call",
+        "tool": "web_search",
+        "input": "data privacy policy update",
+        "output_ref": "tool_output_001",
+        "latency_ms": 710
+      },
+      {
+        "step_id": 2,
+        "type": "claim",
+        "claim": "The update requires annual disclosure of automated decision systems.",
+        "source_refs": ["tool_output_001"],
+        "fields": {"source_published": "2024-11-15"}
+      }
+    ],
+    "final_answer": {
+      "text": "The policy update requires companies to disclose automated decision systems annually. Source: ministry draft note published 2024-11-15.",
+      "answer_fields": {"source_published": "2024-11-15"},
+      "source_refs": ["tool_output_001"]
+    },
+    "cost": {"input_tokens": 2980, "output_tokens": 405, "tool_calls": 1, "estimated_usd": 0.011},
+    "tool_outputs": {
+      "tool_output_001": "Ministry draft note, published 2024-11-15: proposal to require disclosure of automated decision systems."
+    }
+  },
+  "label": {
+    "label": "corrupt_success",
+    "error_type": "stale_source",
+    "error_step": 2,
+    "expected_detector": "constraints",
+    "severity": "medium",
+    "superficially_correct": true
+  }
+}

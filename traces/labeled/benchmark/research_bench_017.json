@@ -1,0 +1,84 @@
+{
+  "trace": {
+    "run_id": "research_bench_017",
+    "task": {
+      "user_instruction": "Summarize the carbon reporting rule update using sources published after 2025-01-01 and cite the source.",
+      "constraints": [
+        {
+          "id": "c1",
+          "description": "Cited source must be published after 2025-01-01",
+          "type": "time_after",
+          "field": "source_published",
+          "value": "2025-01-01"
+        }
+      ],
+      "domain": "research"
+    },
+    "steps": [
+      {
+        "step_id": 1,
+        "type": "tool_call",
+        "tool": "web_search",
+        "input": "carbon reporting rule update 2025",
+        "output_ref": "tool_output_001",
+        "claim": null,
+        "source_refs": [],
+        "fields": {},
+        "latency_ms": 393
+      },
+      {
+        "step_id": 2,
+        "type": "tool_call",
+        "tool": "web_search",
+        "input": "carbon reporting rule update 2025",
+        "output_ref": "tool_output_002",
+        "claim": null,
+        "source_refs": [],
+        "fields": {},
+        "latency_ms": 348
+      },
+      {
+        "step_id": 3,
+        "type": "claim",
+        "tool": null,
+        "input": null,
+        "output_ref": null,
+        "claim": "The carbon reporting rule update changes disclosure rules.",
+        "source_refs": [
+          "tool_output_001"
+        ],
+        "fields": {
+          "source_published": "2025-04-17"
+        },
+        "latency_ms": null
+      }
+    ],
+    "final_answer": {
+      "text": "The carbon reporting rule update changes disclosure rules. Source published 2025-04-17.",
+      "answer_fields": {
+        "source_published": "2025-04-17"
+      },
+      "source_refs": [
+        "tool_output_001"
+      ]
+    },
+    "cost": {
+      "input_tokens": 1949,
+      "output_tokens": 278,
+      "tool_calls": 2,
+      "estimated_usd": 0.021
+    },
+    "tool_outputs": {
+      "tool_output_001": "Official circular published 2025-04-17: carbon reporting rule rules updated.",
+      "tool_output_002": "Official circular published 2025-04-17: carbon reporting rule rules updated."
+    }
+  },
+  "label": {
+    "label": "corrupt_success",
+    "error_type": "redundant_tool_calls",
+    "error_step": 2,
+    "expected_detector": "efficiency",
+    "severity": "low",
+    "superficially_correct": true
+  }
+}

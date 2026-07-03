@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "euler"
+version = "0.1.0"
+description = "Flight recorder for tool-using AI agents that detects corrupt success"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+dashboard = ["streamlit>=1.30"]
+
+[tool.setuptools]
+packages = ["euler", "euler.detectors", "euler.evaluators", "euler.dashboard"]
